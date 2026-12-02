@@ -2,8 +2,19 @@
 
 [ext_resource type="Resource" uid="uid://ex2xu2kxjlml" path="res://Data/EnemyAI/States/IDs/ChaseID.tres" id="1_5xjhj"]
 [ext_resource type="Script" uid="uid://muj66ym66jl7" path="res://Code/Ship/EnemyAI/AIState.cs" id="1_8o2kh"]
+[ext_resource type="Resource" uid="uid://civ282cokgblx" path="res://Data/EnemyAI/Actions/SetPlayerTargetAction.tres" id="1_x4luv"]
+[ext_resource type="Resource" uid="uid://lavuy1kkjfe4" path="res://Data/EnemyAI/Actions/ClearNavigationDataAction.tres" id="2_nfnt2"]
+[ext_resource type="Resource" uid="uid://bxy3ljj0eh1px" path="res://Data/EnemyAI/Actions/UpdatePathfindingToPlayerPath.tres" id="3_pcuwm"]
+[ext_resource type="Resource" uid="uid://xyocogw3f1he" path="res://Data/EnemyAI/Actions/FollowPathfindingPathAction.tres" id="4_fo66b"]
+[ext_resource type="Resource" uid="uid://kg7205tietiw" path="res://Data/EnemyAI/Actions/TurnTowardTargetAction.tres" id="5_nfnt2"]
+[ext_resource type="Resource" uid="uid://4nxdtvqpaaa1" path="res://Data/EnemyAI/Actions/MoveTowardTargetAction.tres" id="6_g5ab1"]
+[ext_resource type="Resource" uid="uid://0hw06lsco3w6" path="res://Data/EnemyAI/Transitions/ChaseToPatrol.tres" id="7_fo66b"]
 
 [resource]
 script = ExtResource("1_8o2kh")
 ID = ExtResource("1_5xjhj")
+EnterActions = [ExtResource("1_x4luv")]
+RunActions = [ExtResource("3_pcuwm"), ExtResource("4_fo66b"), ExtResource("5_nfnt2"), ExtResource("6_g5ab1")]
+ExitActions = [ExtResource("2_nfnt2")]
+Transitions = [ExtResource("7_fo66b")]
 metadata/_custom_type_script = "uid://muj66ym66jl7"

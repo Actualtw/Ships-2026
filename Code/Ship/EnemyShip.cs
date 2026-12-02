@@ -69,6 +69,12 @@ namespace GA.Ships
             }
         }
 
+        public Vector3 CurrentPathfindingDirection
+        {
+            get;
+            set;
+        }
+
         public override void _Ready()
         {
             base._Ready();
@@ -119,7 +125,7 @@ namespace GA.Ships
                 _pathfindingPath.Add(cellPosition);
             }
 
-            // TODO: Draw path for debugging
+            Level.Current.DrawPath(_pathfindingPath);
         }
 
         public void AdvancePatrolIndex()
@@ -136,8 +142,20 @@ namespace GA.Ships
         {
             if (_pathfindingPath != null && _pathfindingPath.Count > 0)
             {
+                if (_pathfindingPath.Count > 1)
+                {
+                    CurrentPathfindingDirection = (_pathfindingPath[1] - _pathfindingPath[0]).Normalized();
+                }
                 _pathfindingPath.RemoveAt(0);
             }
+        }
+
+        public void ClearNavigationData()
+        {
+            _pathfindingPath.Clear();
+            _pathfindingTimer = 0.0f;
+            CurrentWaypointIndex = 0;
+            CurrentPathfindingDirection = Vector3.Zero;
         }
     }
 }

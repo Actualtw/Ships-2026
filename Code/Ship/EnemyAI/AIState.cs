@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 namespace GA.Ships
 {
@@ -56,7 +57,7 @@ namespace GA.Ships
             }
         }
 
-        public AIStateID TryTransitioning(EnemyShip ship)
+        public IEnumerable<AIStateID> TryTransitioning(EnemyShip ship)
         {
             foreach (var transition in Transitions)
             {
@@ -65,11 +66,12 @@ namespace GA.Ships
                 if (decision)
                 {
                     // TODO: Try to perform transition. Continue if fails.
-                    return transition.TargetStateID;
+                    yield return transition.TargetStateID;
                 }
             }
 
-            return null;
+            // yield break stops iteration.
+            yield break;
         }
     }
 }

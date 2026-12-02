@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://ct50ivg3y3mii" path="res://Data/SimplifyPath.tres" id="3_e6xtg"]
 [ext_resource type="Resource" uid="uid://c8qrjp8py6obn" path="res://Data/PirateShipData.tres" id="3_fwmpb"]
 [ext_resource type="Script" uid="uid://b5gi1868c6hgf" path="res://Code/Ship/EnemyBrain.cs" id="4_diwfk"]
+[ext_resource type="PackedScene" uid="uid://28bsh6lqsv5x" path="res://Art/Models/GLB format/cannon.glb" id="6_5obky"]
 [ext_resource type="Resource" uid="uid://d0omr00ixowl5" path="res://Data/EnemyAI/States/Chase.tres" id="6_kvqdo"]
 [ext_resource type="Resource" uid="uid://bsxwm4gfm8yht" path="res://Data/EnemyAI/States/Patrol.tres" id="7_e6xtg"]
 [ext_resource type="Script" uid="uid://gqsixvyld3uq" path="res://Code/Ship/EnemyAI/AIStateSet.cs" id="8_5obky"]
@@ -28,6 +29,12 @@ _shipData = ExtResource("3_fwmpb")
 [node name="ship-pirate-small" parent="." index="0" unique_id=517059501]
 script = ExtResource("2_sypwe")
 _floatAmplitude = 0.5
+
+[node name="CannonRight" parent="ship-pirate-small" index="3" unique_id=1527975657 instance=ExtResource("6_5obky")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -1.6007937, 2.137, -0.535)
+
+[node name="CannonLeft" parent="ship-pirate-small" index="4" unique_id=934575413 instance=ExtResource("6_5obky")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5608859, 1.9971242, -0.53535676)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1886008243]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.1445298, -0.21950293)
