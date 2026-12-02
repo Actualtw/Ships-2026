@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TurnTowardTargetAction" format=3 uid="uid://kg7205tietiw"]
+
+[ext_resource type="Script" uid="uid://c6apa314bqtbh" path="res://Code/Ship/EnemyAI/Actions/TurnTowardTargetAction.cs" id="1_wtklh"]
+
+[resource]
+script = ExtResource("1_wtklh")
+metadata/_custom_type_script = "uid://c6apa314bqtbh"

@@ -40,21 +40,23 @@ namespace GA.Ships
         /// </summary>
         /// <param name="ship">Owner ship</param>
         /// <param name="deltaTime">The time since the last frame</param>
-        public void UpdateState(EnemyShip ship, float deltaTime)
+        public void UpdateState(EnemyShip ship, ProcessMode processMode, float deltaTime)
         {
-            PerformActions(ship, deltaTime);
-            AIStateID targetStateID = TryTransitioning(ship);
+            PerformActions(ship, processMode, deltaTime);
         }
 
-        public void PerformActions(EnemyShip ship, float deltaTime)
+        public void PerformActions(EnemyShip ship, ProcessMode processMode, float deltaTime)
         {
             foreach (var action in RunActions)
             {
-                action.Act(ship, deltaTime);
+                if (action.ProcessMode == processMode)
+                {
+                    action.Act(ship, deltaTime);
+                }
             }
         }
 
-        private AIStateID TryTransitioning(EnemyShip ship)
+        public AIStateID TryTransitioning(EnemyShip ship)
         {
             foreach (var transition in Transitions)
             {

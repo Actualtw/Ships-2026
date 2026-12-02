@@ -22,7 +22,7 @@ namespace GA.Ships
         private float _pathfindingTimer = 0.0f;
 
         // Path retruned by the pathfinder to the target.
-        private List<Vector3> _pathfindingPath = null;
+        private List<Vector3> _pathfindingPath = new List<Vector3>();
         [Export] private PathPostProcessorResource[] _pathPostprocessors = null;
 
         #endregion Pathfinding

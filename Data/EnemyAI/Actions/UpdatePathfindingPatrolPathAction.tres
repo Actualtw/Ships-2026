@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="UpdatePathfindingPathAction" format=3 uid="uid://dvsx502pkrgy"]
+
+[ext_resource type="Script" uid="uid://dq1pux8mac0j5" path="res://Code/Ship/EnemyAI/Actions/UpdatePathfindingPathAction.cs" id="1_h06jo"]
+
+[resource]
+script = ExtResource("1_h06jo")
+_pathRefreshInterval = -1.0
+metadata/_custom_type_script = "uid://dq1pux8mac0j5"

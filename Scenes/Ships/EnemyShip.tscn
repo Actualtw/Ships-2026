@@ -3,18 +3,29 @@
 [ext_resource type="PackedScene" uid="uid://bijs15liy45tx" path="res://Art/Models/GLB format/ship-pirate-small.glb" id="1_34l84"]
 [ext_resource type="Script" uid="uid://bx003qdj44x5b" path="res://Code/Ship/EnemyShip.cs" id="2_elvtu"]
 [ext_resource type="Script" uid="uid://b46noub0dieej" path="res://Code/Ship/ShipVisual.cs" id="2_sypwe"]
+[ext_resource type="Resource" uid="uid://ct50ivg3y3mii" path="res://Data/SimplifyPath.tres" id="3_e6xtg"]
 [ext_resource type="Resource" uid="uid://c8qrjp8py6obn" path="res://Data/PirateShipData.tres" id="3_fwmpb"]
 [ext_resource type="Script" uid="uid://b5gi1868c6hgf" path="res://Code/Ship/EnemyBrain.cs" id="4_diwfk"]
+[ext_resource type="Resource" uid="uid://d0omr00ixowl5" path="res://Data/EnemyAI/States/Chase.tres" id="6_kvqdo"]
+[ext_resource type="Resource" uid="uid://bsxwm4gfm8yht" path="res://Data/EnemyAI/States/Patrol.tres" id="7_e6xtg"]
+[ext_resource type="Script" uid="uid://gqsixvyld3uq" path="res://Code/Ship/EnemyAI/AIStateSet.cs" id="8_5obky"]
+[ext_resource type="Resource" uid="uid://vsdy5obma0i6" path="res://Data/EnemyAI/States/IDs/PatrolID.tres" id="9_d6dxf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_34l84"]
 radius = 2.293457
 height = 7.8795776
 
+[sub_resource type="Resource" id="Resource_3laqp"]
+script = ExtResource("8_5obky")
+States = [ExtResource("6_kvqdo"), ExtResource("7_e6xtg")]
+metadata/_custom_type_script = "uid://gqsixvyld3uq"
+
 [node name="SmallPirateShip" unique_id=1374617153 instance=ExtResource("1_34l84")]
 script = ExtResource("2_elvtu")
+_pathPostprocessors = Array[Resource]([ExtResource("3_e6xtg")])
 _shipData = ExtResource("3_fwmpb")
 
-[node name="ship-pirate-small" parent="." index="0" unique_id=701522867]
+[node name="ship-pirate-small" parent="." index="0" unique_id=517059501]
 script = ExtResource("2_sypwe")
 _floatAmplitude = 0.5
 
@@ -25,3 +36,5 @@ debug_color = Color(0.8301465, 0.12740013, 0.8971605, 0.41960785)
 
 [node name="Brain" type="Node" parent="." index="2" unique_id=1395854568]
 script = ExtResource("4_diwfk")
+_states = SubResource("Resource_3laqp")
+_initialStateID = ExtResource("9_d6dxf")
